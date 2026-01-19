@@ -1,5 +1,5 @@
 from flask_restful import Resource
-from models import SafeMedicalAdvice
+from models import AdviceTemplate, SafeMedicalAdvice
 
 class SafeMedicalAdviceResource(Resource):
    
@@ -18,5 +18,7 @@ class SafeMedicalAdviceResource(Resource):
                 "Your symptoms suggest that you should see a healthcare professional soon. "
                 "Consider scheduling an appointment with your doctor for further evaluation."
             )
-        
+            # 
+        if risk_level =="green":
+            return  AdviceTemplate.query.filter_by(risk_level="green").first()
 

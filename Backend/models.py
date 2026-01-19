@@ -142,6 +142,19 @@ class QuestionTemplate(db.Model, SerializerMixin):
     priority = db.Column(db.Integer, default=3)
     risk_level = db.Column(db.Enum("green", "yellow", "red", name="risk_level_enum"))
 
+class AdviceTemplate(db.Model, SerializerMixin):
+    __tablename__ = "advice_templates"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    condition = db.Column(db.String(50), nullable=False)
+    risk_level = db.Column(
+        db.Enum("green", "yellow", "red", name="risk_level_enum"), nullable=False
+    )
+    advice_text = db.Column(db.Text, nullable=False)
+    warning_text = db.Column(db.Text, nullable=False)
+    when_to_seek_help = db.Column(db.Text, nullable=False)
+
 
 
 class SafeMedicalAdvice(db.Model, SerializerMixin):
