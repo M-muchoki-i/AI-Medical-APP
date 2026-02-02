@@ -25,6 +25,7 @@ Base = declarative_base()
 
 class SymptomsAnalysis(db.Model, SerializerMixin):
     __tablename__ = "symptoms_analysis"
+    serialize_rules =("-triage_decision.symptoms_analysis","-follow_up_questions.symptoms_analysis","image_analysis_results.symptoms_analysis","-red_flag_events.symptoms_analysis",)
     id = db.Column(db.Integer, primary_key=True)
     raw_input = db.Column(db.Text, nullable=False)
     language = db.Column(db.String(10))
@@ -51,6 +52,7 @@ class SymptomsAnalysis(db.Model, SerializerMixin):
 
 class TriageDecision(db.Model, SerializerMixin):
     __tablename__ = "triage_decisions"
+    serialize_rules =("-symptoms_analysis.triage_decision","-safe_medical_advice.triage_decision","-explanation_messages.triage_decision",)
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -91,6 +93,7 @@ class TriageDecision(db.Model, SerializerMixin):
 
 class FollowUpQuestion(db.Model, SerializerMixin):
     __tablename__ = "follow_up_questions"
+    serialize_rules =("-symptoms_analysis.follow_up_questions",)
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -159,6 +162,7 @@ class AdviceTemplate(db.Model, SerializerMixin):
 
 class SafeMedicalAdvice(db.Model, SerializerMixin):
     __tablename__ = "safe_medical_advice"
+    serialize_rules =("-triage_decision.safe_medical_advice",)
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -192,6 +196,7 @@ class SafeMedicalAdvice(db.Model, SerializerMixin):
 
 class ImageAnalysisResult(db.Model, SerializerMixin):
     __tablename__ = "image_analysis_results"
+    serialize_rules =("-symptoms_analysis.image_analysis_results",)
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -225,6 +230,7 @@ class ImageAnalysisResult(db.Model, SerializerMixin):
 
 class RedFlagEvent(db.Model, SerializerMixin):
     __tablename__ = "red_flag_events"
+    serialize_rules =("-symptoms_analysis.red_flag_events",)
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -285,6 +291,7 @@ class LocalizationMapping(db.Model):
 
 class ExplanationMessage(db.Model, SerializerMixin):
     __tablename__ = "explanation_messages"
+    serialize_rules =("-triage_decision.explanation_messages",)
 
     id = db.Column(db.Integer, primary_key=True)
 
